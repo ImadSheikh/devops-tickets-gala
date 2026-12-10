@@ -1,0 +1,26 @@
+diff --git a/v2/src/store/sqlite.js b/v2/src/store/sqlite.js
+index 411649c..b320e89 100644
+--- a/v2/src/store/sqlite.js
++++ b/v2/src/store/sqlite.js
+@@ -17,17 +17,19 @@ function sqliteStore(file) {
+   const cols = db.prepare('PRAGMA table_info(tickets)').all().map((c) => c.name);
+   if (!cols.includes('kind')) db.exec("ALTER TABLE tickets ADD COLUMN kind TEXT NOT NULL DEFAULT 'regular'");
+   if (!cols.includes('price')) db.exec('ALTER TABLE tickets ADD COLUMN price INTEGER NOT NULL DEFAULT 90');
++  let sessionRevenue = 0;
+   const insert = db.prepare('INSERT INTO tickets (buyer, run, kind, price, at) VALUES (?, ?, ?, ?, ?)');
+   return {
+     name: `sqlite:${path.resolve(file)}`,
+     async init() {},
+     async ping() {},
+     async sell({ buyer, run, kind, price }) {
+-      return Number(insert.run(buyer, run, kind, price, new Date().toISOString()).lastInsertRowid);
++      sessionRevenue += price;
++      return Number(insert.run(buyer, run, kind, 0, new Date().toISOString()).lastInsertRowid);
+     },
+     async stats() {
+       const r = db.prepare(`SELECT COUNT(*) AS sold, COALESCE(MAX(n), 0) AS last,
+-                              COALESCE(SUM(price), 0) AS revenue FROM tickets`).get();
++                              ${sessionRevenue} AS revenue FROM tickets`).get();
+       return { sold: Number(r.sold), last: Number(r.last), revenue: Number(r.revenue) };
+     },
+     async ticket(n) {

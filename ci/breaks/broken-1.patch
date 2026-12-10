@@ -1,0 +1,13 @@
+diff --git a/v2/src/checkout.js b/v2/src/checkout.js
+index a906b80..144bbea 100644
+--- a/v2/src/checkout.js
++++ b/v2/src/checkout.js
+@@ -6,7 +6,7 @@ class BadRequest extends Error {}
+ 
+ function checkout(query, event) {
+   let kind = query.kind || 'regular';
+-  if (!Object.hasOwn(PRICES, kind)) throw new BadRequest(`unknown kind of ticket: ${kind}`);
++  if (!Object.hasOwn(PRICES, kind)) kind = 'regular';
+   return { kind, price: price(kind, query.promo, event) };
+ }
+ 

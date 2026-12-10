@@ -1,0 +1,8 @@
+diff --git a/v2/.dockerignore b/v2/.dockerignore
+index 15de390..6b5a36b 100644
+--- a/v2/.dockerignore
++++ b/v2/.dockerignore
+@@ -1,2 +1,3 @@
+ node_modules
+ data
++src
