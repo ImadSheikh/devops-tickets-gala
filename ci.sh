@@ -9,9 +9,10 @@ checks=${1:-all}
 
 if [ "$checks" != image ]; then
   # first: install v2's packages. A clean GitHub runner has none, and the API checks need them.
+  npm ci --prefix v2
   # then: one line for every kind of check you chose, for example:
-  # node --test v2/test/pricing.test.js
-  # node --test v2/test/api.test.js
+  node --test v2/test/pricing.test.js
+  node --test v2/test/api.test.js
   :
 fi
 
